@@ -14,4 +14,9 @@ class TodoProvider extends ChangeNotifier {
     _tasks.add(TodoModel(task: task, category: category));
     notifyListeners();
   }
+
+  void taskStatus(int value) {
+    _tasks[value].isDone = !_tasks[value].isDone;
+    notifyListeners();
+  }
 }

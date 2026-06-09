@@ -26,6 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
               crossAxisAlignment: .start,
               children: [
                 CustomText(
+                  isDone: false,
                   text: 'Today',
                   fontSize: 30,
                   fontWeight: FontWeight(600),
@@ -33,6 +34,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 Consumer<TodoProvider>(
                   builder: (context, todoProvider, child) {
                     return CustomText(
+                      isDone: false,
                       text: '${todoProvider.tasks.length} Tasks remaining',
                       color: Colors.black45,
                     );
@@ -46,7 +48,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: ListView.builder(
                     itemCount: todoProvider.tasks.length,
                     itemBuilder: (context, index) {
-                      return TaskCard(task: todoProvider.tasks[index]);
+                      return TaskCard(
+                        task: todoProvider.tasks[index],
+                        index: index,
+                      );
                     },
                   ),
                 );
@@ -57,15 +62,14 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          context.read<TodoProvider>().addTask('hello', 'Greeting');
-          // showModalBottomSheet(
-          //   context: context,
-          //   isScrollControlled: true,
-          //   constraints: BoxConstraints(maxHeight: 500),
-          //   builder: (context) {
-          //     return const AddTaskScreen();
-          //   },
-          // );
+          showModalBottomSheet(
+            context: context,
+            isScrollControlled: true,
+
+            builder: (context) {
+              return AddTaskScreen();
+            },
+          );
         },
       ),
     );
